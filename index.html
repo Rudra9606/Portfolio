@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rudra Joshi | Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #101820;
+    background-image: radial-gradient(#1a2a3a 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: #eaeaea;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+  }
+  
+  section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  
+  section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(16, 24, 32, 0.95);
+    padding: 1rem 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
+  }
+  
+  .nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+  }
+  
+  .nav-logo h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    background: linear-gradient(90deg, #00ffcc, #4da6ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  
+  .nav-menu {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 2rem;
+  }
+  
+  .nav-link {
+    color: #eaeaea;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+  }
+  
+  .nav-link:hover {
+    color: #00ffcc;
+  }
+  
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #00ffcc;
+    transition: width 0.3s ease;
+  }
+  
+  .nav-link:hover::after {
+    width: 100%;
+  }
+ 
+    header {
+      background: linear-gradient(135deg, #294a6e, #16324f);
+      color: #fff;
+      padding: 6rem 2rem 4rem 2rem;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(22, 50, 79, 0.5);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .profile-img {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .intro {
+      max-width: 600px;
+    }
+
+    .intro h1 {
+      margin-bottom: 0.2rem;
+      font-size: 2.7rem;
+    }
+
+    .intro p {
+      font-size: 1.2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.6rem 1.4rem;
+      background: #00ffcc;
+      color: #000;
+      font-weight: bold;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 255, 204, 0.5);
+    }
+
+    .btn:hover {
+      background: #1affd5;
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 3rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    section h2 {
+      color: #ffffff;
+      border-bottom: 2px solid #34699a;
+      padding-bottom: 0.5rem;
+    }
+
+    .project, .skills {
+      margin-top: 1rem;
+    }
+
+    .project {
+      background: #1c2833;
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 6px 18px rgba(52, 105, 154, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-left: 4px solid #4da6ff;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .project:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+    }
+    
+    .project::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #00ffcc, #4da6ff);
+    }
+
+    .project a {
+      color: #4da6ff;
+      text-decoration: none;
+    }
+
+    .project a:hover {
+      text-decoration: underline;
+    }
+
+    .skills span {
+      display: inline-block;
+      margin: 0.4rem;
+      padding: 0.4rem 0.8rem;
+      background: #34699a;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 6px rgba(52, 105, 154, 0.4);
+    }
+
+    #contact a {
+      color: #66b2ff;
+      text-decoration: none;
+    }
+
+    .contact-info p {
+      margin: 1rem 0;
+      font-size: 1.1rem;
+    }
+    
+    .contact-info i {
+      margin-right: 0.5rem;
+      color: #4da6ff;
+      width: 20px;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: #101820;
+      font-size: 0.9rem;
+      color: #aaa;
+      border-top: 1px solid #2c3e50;
+    }
+
+    .form-container {
+      margin-top: 2rem;
+      background: #1c2833;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(255, 255, 255, 0.1);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+
+    .form-container input,
+    .form-container textarea {
+      width: 100%;
+      margin: 0.5rem 0;
+      padding: 0.6rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      background: #2c3e50;
+      color: #eaeaea;
+      box-sizing: border-box;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    .form-container input:focus,
+    .form-container textarea:focus {
+      background: #34495e;
+      outline: none;
+      box-shadow: 0 0 0 2px #4da6ff;
+    }
+
+    .form-container textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-container button {
+      margin-top: 1rem;
+      padding: 0.6rem 1.4rem;
+      background: #4da6ff;
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      width: 100%;
+    }
+
+    .form-container button:hover {
+      background: #66b2ff;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      .intro h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <h3>Rudra Joshi</h3>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <a href="#about" class="nav-link">About</a>
+        </li>
+        <li class="nav-item">
+          <a href="#projects" class="nav-link">Projects</a>
+        </li>
+        <li class="nav-item">
+          <a href="#skills" class="nav-link">Skills</a>
+        </li>
+        <li class="nav-item">
+          <a href="#contact" class="nav-link">Contact</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+  <header>
+    <div class="header-content">
+      <img src="ab.jpg" alt="Profile Image" class="profile-img">
+      <div class="intro">
+        <h1>Rudra Joshi</h1>
+        <p>BTech Student | Aspiring ML Engineer | Full-Stack Enthusiast</p>
+        <a href="Rudra's Resume.pdf" class="btn" download>Download Resume</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I am a passionate Computer Engineering student skilled in Machine Learning, Web Development, and core programming languages. I enjoy building intelligent systems and clean user interfaces. With a solid foundation in algorithms and data structures, I aim to solve real-world problems using scalable and maintainable solutions. I am particularly enthusiastic about data-driven solutions, cloud platforms, and AI integration in everyday tech.</p>
+    <ul>
+      <li><strong>Languages:</strong> Python, C, C++, Java</li>
+      <li><strong>Web:</strong> HTML, CSS, JavaScript</li>
+      <li><strong>ML & Tools:</strong> NumPy, Pandas, scikit-learn, Matplotlib, Git, VS Code</li>
+      <li><strong>Development Interests:</strong> Full-Stack Development, ML Applications, Automation, REST APIs</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project">
+      <h3>House Price Predictor</h3>
+      <p>A regression-based ML project that predicts house prices using various features including location, area, and amenities.</p>
+      <p><strong>Tech:</strong> Python, Pandas, scikit-learn</p>
+      <a href ="https://github.com/Rudra9606/House-Price-Prediction" target="_blank">GitHub</a>
+    </div>
+    <div class="project">
+      <h3>Titanic Survival Predictor</h3>
+      <p>A classifier trained on Kaggle’s Titanic dataset to predict passenger survival based on class, age, and sex.</p>
+      <p><strong>Tech:</strong> Python, scikit-learn, Seaborn</p>
+      <a href="#">GitHub</a>
+    </div>
+    <div class="project">
+      <h3>Student Result Management System</h3>
+      <p>A Java/C++ desktop application to manage and display student academic results with efficient file handling and user interface.</p>
+      <p><strong>Tech:</strong> Java, C++</p>
+      <a href="#">GitHub</a>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <span>Python</span><span>C</span><span>C++</span><span>Java</span>
+      <span>HTML</span><span>CSS</span><span>JavaScript</span>
+      <span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>scikit-learn</span>
+      <span>Git</span><span>VS Code</span><span>REST APIs</span>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-info">
+      <p><i class="fas fa-envelope"></i> Email: 23dce050@charusat.edu.in</p>
+      <p><i class="fab fa-github"></i> GitHub: <a href="https://github.com/Rudra9606" target="_blank">https://github.com/Rudra9606</a></p>
+      <p><i class="fab fa-linkedin"></i> LinkedIn: <a href="https://www.linkedin.com/in/rudra-joshi-5828a0283/" target="_blank">https://www.linkedin.com/in/rudra-joshi-5828a0283/</a></p>
+    </div>
+
+    <div class="form-container">
+      <h3>Send Me a Message</h3>
+      <form action="https://formspree.io/f/xrblakrg" method="POST">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your Name" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Email Address" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="Mobile Number" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" placeholder="Message Subject" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
+        </div>
+        
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Rudra Joshi. All rights reserved.</p>
+  </footer>
+  
+  <script>
+    const sections = document.querySelectorAll('section');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+    
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+  </script>
+</body>
+</html>
